@@ -1,186 +1,221 @@
 <!DOCTYPE html>
-<!-- ALAMO CITY BARBER COLLEGE · Demo Website · index.html -->
-<!-- Abrir directo en el navegador o subir a cualquier hosting -->
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Alamo City Barber College</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Leslie Cocina – Auténtica Cocina Mexicana | Weatherford, TX</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Lato:wght@300;400;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet"/>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --black:#090909;--dark:#111;--card:#181818;--gold:#c8962e;--gold-l:#e8b84b;
-  --white:#f0f0f0;--gray:#888;--border:#222;--red:#b32b2b;
+  --red:#C0392B;--gold:#D4A017;--dark:#1A0A05;--cream:#FFFDF9;
+  --warm:#FFF8F0;--text:#2C1810;--muted:#7A6A5A;--border:#E8E0D5;
 }
-html{scroll-behavior:smooth}
-body{background:var(--black);color:var(--white);font-family:'Inter',sans-serif;overflow-x:hidden}
-.page{display:none;min-height:100vh}
+body{font-family:'Lato',sans-serif;color:var(--text);background:var(--cream);line-height:1.6}
+h1,h2,h3{font-family:'Playfair Display',serif}
+.script{font-family:'Dancing Script',cursive}
+.page{display:none}
 .page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.fade-up{animation:fadeUp .7s ease forwards}
+.fade-up-2{animation:fadeUp .7s .15s ease forwards;opacity:0}
+.fade-up-3{animation:fadeUp .7s .3s ease forwards;opacity:0}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:16px 5%;background:rgba(9,9,9,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
-.logo{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--gold);letter-spacing:2px;cursor:pointer}
-.logo span{color:var(--white)}
-.nav-links{display:flex;gap:0;list-style:none}
-.nav-links a{color:var(--gray);text-decoration:none;font-size:.78rem;letter-spacing:1px;text-transform:uppercase;padding:8px 14px;transition:.2s;cursor:pointer;border-bottom:2px solid transparent}
-.nav-links a:hover,.nav-links a.active-link{color:var(--gold);border-bottom-color:var(--gold)}
-.nav-cta{background:var(--gold);color:var(--black);border:none;padding:10px 22px;font-weight:700;font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:.2s;white-space:nowrap}
-.nav-cta:hover{background:var(--gold-l)}
-
-/* UTILS */
-.container{max-width:1200px;margin:0 auto;padding:0 5%}
-.tag{color:var(--gold);font-size:.72rem;letter-spacing:4px;text-transform:uppercase;margin-bottom:12px}
-.big-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.4rem,5vw,4rem);letter-spacing:2px;line-height:1}
-.big-title span{color:var(--gold)}
-.sub{color:var(--gray);font-size:.92rem;line-height:1.75;font-weight:300}
-.divider{width:44px;height:3px;background:var(--gold);margin:16px 0}
-.reveal{opacity:0;transform:translateY(28px);transition:.65s ease}
-.reveal.vis{opacity:1;transform:none}
-.gold{color:var(--gold)}
-section{padding:90px 5%}
+nav{background:#111;border-bottom:3px solid var(--red);position:sticky;top:0;z-index:999}
+.nav-inner{max-width:1200px;margin:auto;padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo-wrap{display:flex;align-items:center;gap:12px;cursor:pointer;background:none;border:none;text-align:left}
+.logo-name{font-family:'Dancing Script',cursive;font-size:28px;color:#1A6B1A;line-height:1;font-weight:700}
+.logo-sub{font-size:10px;color:#fff;letter-spacing:3px;text-transform:uppercase;background:#8B1A1A;padding:2px 7px;border-radius:3px;font-weight:700}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-btn{background:none;border:none;cursor:pointer;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#E8DDD0;padding:4px 0;position:relative;transition:color .2s}
+.nav-btn::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:var(--gold);transition:width .3s}
+.nav-btn:hover::after,.nav-btn.active::after{width:100%}
+.nav-btn.active{color:var(--gold)}
+.nav-cta{background:var(--red);color:#fff;padding:10px 18px;border-radius:6px;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap}
+.hamburger{display:none;background:none;border:none;color:#fff;font-size:24px;cursor:pointer}
+.mobile-menu{display:none;background:#0D0D0D;padding:8px 20px 16px}
+.mobile-menu.open{display:block}
+.mobile-btn{display:block;width:100%;background:none;border:none;text-align:left;padding:14px 0;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#C9B89A;border-bottom:1px solid #222;cursor:pointer}
+.mobile-btn.active{color:var(--gold)}
+.mobile-cta{display:block;margin-top:12px;background:var(--red);color:#fff;text-align:center;padding:12px;border-radius:6px;font-weight:700;text-decoration:none}
 
 /* HERO */
-#hero-sec{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;background:#090909}
-.hero-bg{position:absolute;inset:0;background:linear-gradient(120deg,#090909 50%,#140e04 100%)}
-.hero-pattern{position:absolute;inset:0;opacity:.04;background-image:repeating-linear-gradient(45deg,var(--gold) 0,var(--gold) 1px,transparent 0,transparent 50%);background-size:20px 20px}
-.hero-img-col{position:absolute;right:0;top:0;bottom:0;width:45%;overflow:hidden}
-.hero-img-col img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:brightness(.45) saturate(1.1)}
-.hero-img-col::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,#090909 0%,transparent 60%);z-index:1}
-.hero-content{position:relative;z-index:2;max-width:600px;padding:120px 5% 80px}
-.hero-badge{display:inline-block;background:rgba(200,150,46,.12);border:1px solid rgba(200,150,46,.35);color:var(--gold);font-size:.7rem;letter-spacing:3px;text-transform:uppercase;padding:7px 16px;margin-bottom:24px}
-.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,9vw,7.5rem);line-height:.9;letter-spacing:2px;margin-bottom:22px}
-.hero-title span{color:var(--gold)}
-.hero-sub{color:var(--gray);font-size:1rem;line-height:1.75;margin-bottom:36px;font-weight:300;max-width:480px}
-.btns{display:flex;gap:14px;flex-wrap:wrap}
-.btn-g{background:var(--gold);color:var(--black);padding:14px 34px;font-weight:700;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;border:none;transition:.2s}
-.btn-g:hover{background:var(--gold-l);transform:translateY(-2px)}
-.btn-o{background:transparent;color:var(--white);padding:14px 34px;font-weight:600;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;border:1px solid #444;transition:.2s}
-.btn-o:hover{border-color:var(--gold);color:var(--gold)}
-.hero-stats{display:flex;gap:40px;margin-top:60px;flex-wrap:wrap}
-.stat .n{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--gold);line-height:1}
-.stat .l{color:var(--gray);font-size:.7rem;letter-spacing:2px;text-transform:uppercase;margin-top:3px}
+.hero{min-height:92vh;background:linear-gradient(135deg,#1A0A05 0%,#3D0C0C 55%,#1A0A05 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(192,57,43,.18) 0%,transparent 60%),radial-gradient(circle at 80% 20%,rgba(212,160,23,.12) 0%,transparent 50%);pointer-events:none}
+.hero-floaters{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.floater{position:absolute;opacity:.055;font-size:52px;animation:float 5s ease-in-out infinite}
+.hero-content{position:relative;text-align:center;padding:40px 20px;max-width:820px}
+.rating-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(212,160,23,.15);border:1px solid rgba(212,160,23,.4);padding:8px 20px;border-radius:50px;margin-bottom:20px}
+.rating-pill span{color:var(--gold);font-weight:700}
+.rating-pill small{color:#888;font-size:14px}
+.hero-sub{font-size:19px;color:var(--gold);letter-spacing:2px;margin-bottom:6px}
+.hero-title{font-size:clamp(52px,9vw,100px);color:#fff;font-weight:900;line-height:1.02;margin-bottom:20px}
+.hero-title em{color:var(--red);font-style:normal}
+.hero-desc{color:#C9B89A;font-size:17px;max-width:480px;margin:0 auto 32px;line-height:1.75}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--red);color:#fff;padding:16px 32px;border-radius:6px;font-weight:700;font-size:16px;text-decoration:none;border:none;cursor:pointer;transition:opacity .2s}
+.btn-primary:hover{opacity:.88}
+.btn-outline{border:2px solid var(--gold);color:var(--gold);padding:14px 30px;border-radius:6px;font-weight:700;font-size:16px;text-decoration:none;background:transparent;cursor:pointer;transition:background .2s}
+.btn-outline:hover{background:rgba(212,160,23,.08)}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
+.hero-tag{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#C9B89A;padding:8px 16px;border-radius:50px;font-size:13px}
 
-/* GALLERY STRIP */
-.gallery-strip{display:grid;grid-template-columns:repeat(5,1fr);height:260px;overflow:hidden}
-.gallery-strip img{width:100%;height:100%;object-fit:cover;filter:brightness(.7) saturate(1.1);transition:.4s}
-.gallery-strip img:hover{filter:brightness(1) saturate(1.3);transform:scale(1.04)}
+/* SECTIONS */
+.section{padding:80px 20px}
+.container{max-width:1200px;margin:auto}
+.section-label{font-size:19px;color:var(--red);margin-bottom:6px}
+.section-title{font-size:clamp(32px,5vw,44px);font-weight:800}
+.divider{width:56px;height:3px;background:var(--gold);margin:14px 0 0}
+.divider.center{margin:14px auto 0}
+.text-center{text-align:center}
 
-/* HOME SECTIONS */
-.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;margin-top:44px}
-.svc-card{background:var(--card);padding:32px 24px;border:1px solid var(--border);cursor:pointer;transition:.25s;position:relative;overflow:hidden}
-.svc-card::after{content:'';position:absolute;bottom:0;left:0;width:0;height:3px;background:var(--gold);transition:.3s}
-.svc-card:hover::after{width:100%}
-.svc-card:hover{background:#1e1e1e;transform:translateY(-4px)}
-.svc-icon{font-size:1.9rem;margin-bottom:14px}
-.svc-name{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;letter-spacing:1px;margin-bottom:6px}
-.svc-desc{color:var(--gray);font-size:.8rem;line-height:1.6}
-.svc-price{color:var(--gold);font-size:1rem;font-weight:600;margin-top:10px}
+/* MENU HIGHLIGHTS */
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;margin-top:44px}
+.menu-card{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:transform .3s,box-shadow .3s;cursor:default}
+.menu-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,.1)}
+.menu-card-top{background:var(--dark);padding:28px;text-align:center;font-size:54px}
+.menu-card-body{padding:20px}
+.menu-card-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.menu-card-name{font-size:20px;font-weight:700}
+.price-badge{background:var(--red);color:#fff;font-weight:700;font-family:'Playfair Display',serif;font-size:17px;padding:4px 12px;border-radius:4px;white-space:nowrap}
+.menu-card-desc{color:var(--muted);font-size:14px;line-height:1.6}
 
-.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:44px}
-.why-card{padding:28px;border:1px solid var(--border);transition:.2s}
-.why-card:hover{border-color:var(--gold);background:rgba(200,150,46,.04)}
-.why-num{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:rgba(200,150,46,.18);line-height:1}
-.why-ttl{font-weight:600;font-size:.95rem;margin:8px 0 8px}
-.why-txt{color:var(--gray);font-size:.82rem;line-height:1.7}
+/* WHY US */
+.why-section{background:var(--dark);color:#fff}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;margin-top:44px}
+.why-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:28px 24px;text-align:center}
+.why-icon{font-size:40px;margin-bottom:14px}
+.why-title{color:var(--gold);font-weight:700;font-size:15px;margin-bottom:8px}
+.why-desc{color:#888;font-size:14px;line-height:1.65}
 
-.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px;margin-top:44px}
-.rev-card{background:var(--card);border:1px solid var(--border);padding:26px;transition:.2s}
-.rev-card:hover{border-color:rgba(200,150,46,.4)}
-.stars{color:var(--gold);font-size:.9rem;letter-spacing:2px;margin-bottom:12px}
-.rev-txt{color:#bbb;font-size:.85rem;line-height:1.75;font-style:italic;margin-bottom:16px}
-.rev-name{font-weight:600;font-size:.83rem}
-.rev-sub{color:var(--gray);font-size:.76rem;margin-top:3px}
+/* REVIEWS */
+.reviews-section{background:var(--warm)}
+.stars{display:flex;gap:2px}
+.star{font-size:16px}
+.star.filled{color:var(--gold)}
+.star.empty{color:#DDD}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-top:40px}
+.review-card{background:#fff;border-left:4px solid var(--gold);border-radius:10px;padding:24px;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.review-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.review-name{font-weight:700;font-size:15px;color:#1A1A1A}
+.review-badge{font-size:11px;color:#2D7A2D;background:#E8F4E8;padding:2px 8px;border-radius:50px;margin-top:4px;display:inline-block}
+.review-time{font-size:12px;color:#AAA;flex-shrink:0}
+.review-text{color:#555;line-height:1.75;font-size:14px;margin-top:10px}
+.review-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.review-tag{background:#FFF3E0;color:#E65100;font-size:12px;font-weight:700;padding:3px 10px;border-radius:50px}
+.reviews-summary{display:flex;align-items:center;gap:16px;justify-content:center;margin-top:14px}
+.big-rating{font-size:52px;font-weight:900;color:var(--gold);font-family:'Playfair Display',serif;line-height:1}
 
-/* PROGRAMS PAGE */
-.prog-hero{padding:140px 5% 80px;background:linear-gradient(135deg,#0d0d0d,#1a1208)}
-.prog-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin-top:48px}
-.prog-card{background:var(--card);border:1px solid var(--border);overflow:hidden;transition:.2s}
-.prog-card:hover{border-color:var(--gold)}
-.prog-hdr{background:linear-gradient(135deg,#1c1206,#0f0d07);padding:36px 28px;border-bottom:3px solid var(--gold)}
-.prog-title{font-family:'Bebas Neue',sans-serif;font-size:1.75rem;letter-spacing:1px}
-.prog-hours{color:var(--gold);font-size:.75rem;letter-spacing:2px;text-transform:uppercase;margin-top:8px}
-.prog-body{padding:28px}
-.prog-feat{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;font-size:.83rem;color:var(--gray)}
-.prog-feat::before{content:'✓';color:var(--gold);font-weight:700;flex-shrink:0}
-.prog-btn{display:block;width:100%;background:var(--gold);color:var(--black);border:none;padding:13px;font-weight:700;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;margin-top:16px;transition:.2s}
-.prog-btn:hover{background:var(--gold-l)}
-.aid-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:44px}
-.aid-card{padding:28px;border:1px solid var(--border);text-align:center;transition:.2s}
-.aid-card:hover{border-color:var(--gold)}
-.aid-icon{font-size:2.2rem;margin-bottom:14px}
-.aid-title{font-weight:600;font-size:.95rem;margin-bottom:8px}
-.aid-desc{color:var(--gray);font-size:.8rem;line-height:1.6}
+/* CTA BAND */
+.cta-band{background:var(--red);padding:60px 20px;text-align:center}
+.cta-band h2{font-size:clamp(26px,4vw,38px);color:#fff;margin-bottom:12px}
+.cta-band p{color:rgba(255,255,255,.85);font-size:16px;margin-bottom:28px}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-white{background:#fff;color:var(--red);padding:15px 30px;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none}
+.btn-ghost{border:2px solid #fff;color:#fff;padding:13px 28px;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none}
+
+/* FULL MENU PAGE */
+.full-menu-header{background:var(--dark);padding:72px 20px;text-align:center}
+.full-menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:24px;margin-top:0;padding:40px 20px;max-width:1200px;margin-left:auto;margin-right:auto}
+@media(max-width:500px){.full-menu-grid{grid-template-columns:1fr}}
+.menu-section-card{background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--border);box-shadow:0 4px 12px rgba(0,0,0,.04)}
+.menu-section-head{padding:16px 22px;display:flex;align-items:center;gap:12px}
+.menu-section-head h3{color:#fff;font-size:20px;font-weight:800}
+.menu-section-head .sec-emoji{font-size:26px}
+.menu-item{display:flex;justify-content:space-between;align-items:flex-start;padding:13px 22px;border-bottom:1px solid #F5F0EA;gap:12px}
+.menu-item:last-child{border-bottom:none}
+.menu-item-info{flex:1}
+.menu-item-name{font-weight:700;font-size:15px;color:#1A1A1A}
+.menu-item-desc{font-size:13px;color:var(--muted);margin-top:2px;line-height:1.5}
+.menu-price{background:var(--red);color:#fff;font-weight:700;font-family:'Playfair Display',serif;font-size:14px;padding:3px 10px;border-radius:4px;flex-shrink:0;white-space:nowrap}
+.menu-note{background:#FFF3E0;border:1px solid #FFB74D;border-radius:10px;padding:20px 24px;margin:0 20px 40px;max-width:1160px;margin-left:auto;margin-right:auto}
 
 /* ABOUT PAGE */
-.about-hero{padding:140px 5% 80px;background:linear-gradient(135deg,#0d0d0d,#100d05)}
-.about-split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:80px 5%}
-.about-split img{width:100%;height:380px;object-fit:cover;border:1px solid var(--border)}
+.about-header{background:var(--dark);padding:72px 20px;text-align:center}
+.about-body{max-width:1100px;margin:auto;padding:60px 20px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-bottom:60px}
+@media(max-width:700px){.about-grid{grid-template-columns:1fr}}
+.about-chef-box{background:var(--dark);border-radius:16px;padding:44px 36px;text-align:center}
+.chef-icon{font-size:80px;margin-bottom:12px}
+.chef-name{font-size:30px;color:var(--gold);font-weight:700}
+.chef-title{color:#C9B89A;font-size:14px;margin-top:4px}
+.chef-div{height:2px;width:60px;background:var(--red);margin:16px auto}
+.chef-quote{color:#888;font-size:14px;line-height:1.7}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:52px}
+@media(max-width:700px){.stats-row{grid-template-columns:repeat(2,1fr)}}
+.stat-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:24px;text-align:center}
+.stat-num{font-size:26px;font-weight:900;color:var(--red);font-family:'Playfair Display',serif}
+.stat-label{font-size:13px;color:var(--muted);margin-top:4px}
+.values-box{background:var(--warm);border-radius:16px;padding:44px 36px}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:28px}
+@media(max-width:700px){.values-grid{grid-template-columns:1fr}}
+.value-item{text-align:center}
+.value-icon{font-size:44px;margin-bottom:10px}
+.value-title{font-size:17px;font-weight:700;margin-bottom:6px}
+.value-desc{font-size:14px;color:var(--muted);line-height:1.7}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+@media(max-width:700px){.services-grid{grid-template-columns:1fr}}
+.service-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:22px;text-align:center}
+.service-icon{font-size:34px;margin-bottom:8px}
+.service-title{font-weight:700;font-size:15px;margin-bottom:4px}
+.service-desc{font-size:13px;color:var(--muted)}
 
-/* SERVICES PAGE */
-.services-hero{padding:140px 5% 80px}
-.svc-full-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:44px}
-.svc-full-card{background:var(--card);border:1px solid var(--border);overflow:hidden;transition:.2s}
-.svc-full-card:hover{border-color:var(--gold);transform:translateY(-4px)}
-.svc-img{width:100%;height:200px;object-fit:cover;filter:brightness(.75);transition:.3s}
-.svc-full-card:hover .svc-img{filter:brightness(.9)}
-.svc-info{padding:22px}
-.svc-info-name{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:1px;margin-bottom:8px}
-.svc-info-desc{color:var(--gray);font-size:.82rem;line-height:1.65;margin-bottom:12px}
+/* REVIEWS PAGE */
+.reviews-page-header{background:var(--dark);padding:72px 20px;text-align:center}
+.reviews-page-body{max-width:1100px;margin:auto;padding:40px 20px}
+.reviews-summary-bar{background:var(--warm);border-bottom:1px solid var(--border)}
+.reviews-summary-inner{max-width:800px;margin:auto;padding:24px 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
+.rs-num{font-size:28px;font-weight:900;color:var(--red);font-family:'Playfair Display',serif}
+.rs-label{font-size:13px;color:var(--muted)}
+.all-reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.review-card-neg{border-left-color:#999}
+.leave-review{background:var(--dark);border-radius:14px;padding:44px 36px;text-align:center;margin-top:44px}
+.leave-review h3{color:#fff;font-size:24px;font-weight:700;margin-bottom:8px}
+.leave-review p{color:#C9B89A;margin-bottom:20px}
+.btn-gold{background:var(--gold);color:#1A1A1A;padding:13px 30px;border-radius:6px;font-weight:700;font-size:15px;text-decoration:none;display:inline-block}
 
 /* CONTACT PAGE */
-.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:140px 5% 80px;align-items:start}
-.contact-info{padding-top:24px}
-.contact-item{margin-bottom:32px}
-.contact-label{color:var(--gold);font-size:.7rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px}
-.contact-val{color:#ccc;font-size:.9rem;line-height:1.7}
-.contact-val a{color:#ccc;text-decoration:none}
-.contact-val a:hover{color:var(--gold)}
-.form-box{background:var(--card);border:1px solid var(--border);padding:36px}
-.form-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--gold);margin-bottom:6px}
-.form-sub{color:var(--gray);font-size:.82rem;margin-bottom:28px}
-.fg{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
-.fg label{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--gray)}
-.fg input,.fg select,.fg textarea{background:#111;border:1px solid var(--border);color:var(--white);padding:12px 14px;font-family:'Inter',sans-serif;font-size:.88rem;outline:none;transition:.2s;-webkit-appearance:none}
-.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold)}
-.fg select option{background:#111}
-.fg textarea{resize:vertical;min-height:90px}
-.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.submit-btn{width:100%;background:var(--gold);color:var(--black);border:none;padding:15px;font-weight:700;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;cursor:pointer;margin-top:6px;transition:.2s}
-.submit-btn:hover{background:var(--gold-l)}
-.success{display:none;text-align:center;padding:24px;border:1px solid var(--gold);color:var(--gold);font-size:.88rem;margin-top:18px;letter-spacing:1px}
-.map-embed{margin-top:28px;border:1px solid var(--border);overflow:hidden}
-
-/* MODAL */
-.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:999;align-items:center;justify-content:center;backdrop-filter:blur(5px)}
-.overlay.open{display:flex}
-.modal{background:var(--card);border:1px solid var(--border);padding:38px;max-width:400px;width:90%;position:relative}
-.modal-x{position:absolute;top:14px;right:18px;background:none;border:none;color:var(--gray);font-size:1.3rem;cursor:pointer}
-.modal-x:hover{color:var(--white)}
-.modal-title{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;color:var(--gold);margin-bottom:6px}
-.modal-desc{color:#bbb;font-size:.85rem;line-height:1.65;margin-top:8px}
+.contact-header{background:var(--dark);padding:72px 20px;text-align:center}
+.contact-body{max-width:1100px;margin:auto;padding:60px 20px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+@media(max-width:700px){.contact-grid{grid-template-columns:1fr}}
+.contact-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:24px;display:flex;gap:18px;margin-bottom:16px}
+.contact-card-icon{font-size:30px;flex-shrink:0}
+.contact-card-title{font-weight:700;margin-bottom:4px}
+.contact-card-text{color:#555;font-size:14px;line-height:1.65}
+.contact-map-box{background:var(--dark);border-radius:14px;height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;margin-bottom:18px}
+.contact-map-box .map-icon{font-size:52px}
+.contact-map-box .map-name{color:var(--gold);font-weight:700;font-size:16px}
+.contact-map-box .map-addr{color:#C9B89A;font-size:14px;text-align:center}
+.contact-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.act-btn{padding:15px;border-radius:10px;text-align:center;font-weight:700;text-decoration:none;font-size:14px;display:block}
+.act-full{grid-column:1/-1}
+.contact-tip{background:#FFF8F0;border:1px solid #FFD180;border-radius:10px;padding:18px 20px;margin-top:16px}
+.contact-tip-title{color:#E65100;font-weight:700;font-size:14px;margin-bottom:4px}
+.contact-tip-text{color:#BF360C;font-size:13px;line-height:1.6}
 
 /* FOOTER */
-footer{background:#060606;border-top:1px solid var(--border);padding:56px 5% 28px}
-.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:36px;margin-bottom:44px}
-.footer-brand{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--gold);letter-spacing:2px;margin-bottom:12px}
-.footer-desc{color:var(--gray);font-size:.8rem;line-height:1.7}
-.footer-h{font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
-.footer-ul{list-style:none;display:flex;flex-direction:column;gap:9px}
-.footer-ul li{color:var(--gray);font-size:.8rem;line-height:1.5}
-.footer-ul a{color:var(--gray);text-decoration:none;cursor:pointer;transition:.2s}
-.footer-ul a:hover{color:var(--gold)}
-.footer-bot{border-top:1px solid var(--border);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.footer-copy{color:#444;font-size:.75rem}
+footer{background:#111;color:#AAA;border-top:3px solid var(--red)}
+.footer-inner{max-width:1200px;margin:auto;padding:56px 20px 40px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px}
+@media(max-width:700px){.footer-inner{grid-template-columns:1fr;gap:32px}}
+.footer-brand-name{font-size:30px;color:#1A6B1A;margin-bottom:10px;font-weight:700}
+.footer-brand-text{color:#888;font-size:14px;line-height:1.75}
+.footer-social{display:flex;gap:10px;margin-top:14px}
+.fb-btn{width:36px;height:36px;border-radius:50%;background:#1877F2;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;text-decoration:none}
+.footer-col-title{font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:11px;color:var(--gold);margin-bottom:14px}
+.footer-link{display:block;font-size:14px;color:#888;margin-bottom:8px;background:none;border:none;cursor:pointer;text-align:left;padding:0;transition:color .2s}
+.footer-link:hover{color:#fff}
+.footer-contact-item{display:flex;gap:10px;margin-bottom:12px;font-size:14px;color:#888}
+.footer-contact-item a{color:#888;text-decoration:none}
+.footer-bottom{border-top:1px solid #1E1E1E;padding:16px 20px;text-align:center;font-size:12px;color:#444}
 
+/* RESPONSIVE */
 @media(max-width:768px){
-  .hero-img-col{width:100%;opacity:.25}
-  .hero-content{max-width:100%}
-  .about-split{grid-template-columns:1fr}
-  .contact-wrap{grid-template-columns:1fr}
-  .fg-row{grid-template-columns:1fr}
-  .nav-links{display:none}
-  .gallery-strip{grid-template-columns:repeat(3,1fr);height:180px}
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:block}
+  .full-menu-grid{padding:20px 16px}
 }
 </style>
 </head>
@@ -188,473 +223,472 @@ footer{background:#060606;border-top:1px solid var(--border);padding:56px 5% 28p
 
 <!-- NAV -->
 <nav>
-  <div class="logo" onclick="goTo('home')">ACBC <span>·</span> Alamo City</div>
-  <ul class="nav-links">
-    <li><a onclick="goTo('home')" id="nl-home">Home</a></li>
-    <li><a onclick="goTo('about')" id="nl-about">About</a></li>
-    <li><a onclick="goTo('services')" id="nl-services">Services</a></li>
-    <li><a onclick="goTo('programs')" id="nl-programs">Programs</a></li>
-    <li><a onclick="goTo('contact')" id="nl-contact">Contact</a></li>
-  </ul>
-  <button class="nav-cta" onclick="goTo('contact')">Book Now</button>
+  <div class="nav-inner">
+    <button class="logo-wrap" onclick="showPage('home')">
+      <svg width="46" height="46" viewBox="0 0 100 100">
+        <ellipse cx="50" cy="64" rx="34" ry="22" fill="#8B1A1A"/>
+        <ellipse cx="50" cy="56" rx="34" ry="12" fill="#A52020"/>
+        <ellipse cx="50" cy="56" rx="37" ry="7" fill="#C0392B"/>
+        <ellipse cx="15" cy="61" rx="8" ry="5" fill="#8B1A1A"/>
+        <ellipse cx="85" cy="61" rx="8" ry="5" fill="#8B1A1A"/>
+        <polygon points="36,44 48,26 43,44" fill="#D4A017"/>
+        <polygon points="53,42 66,24 61,42" fill="#C0392B"/>
+        <circle cx="32" cy="21" r="4" fill="#8B1A1A" opacity=".55"/>
+        <circle cx="50" cy="16" r="5" fill="#8B1A1A" opacity=".45"/>
+        <circle cx="68" cy="21" r="4" fill="#8B1A1A" opacity=".55"/>
+        <line x1="40" y1="68" x2="40" y2="82" stroke="white" stroke-width="2" opacity=".4"/>
+        <line x1="60" y1="68" x2="60" y2="82" stroke="white" stroke-width="2" opacity=".4"/>
+      </svg>
+      <div>
+        <div class="logo-name">Leslie</div>
+        <div class="logo-sub">cocina</div>
+      </div>
+    </button>
+    <div class="nav-links">
+      <button class="nav-btn active" id="nav-home" onclick="showPage('home')">Inicio</button>
+      <button class="nav-btn" id="nav-menu" onclick="showPage('menu')">Menú</button>
+      <button class="nav-btn" id="nav-about" onclick="showPage('about')">Nosotros</button>
+      <button class="nav-btn" id="nav-reviews" onclick="showPage('reviews')">Reseñas</button>
+      <button class="nav-btn" id="nav-contact" onclick="showPage('contact')">Contacto</button>
+    </div>
+    <a href="tel:8173746030" class="nav-cta">📞 (817) 374-6030</a>
+    <button class="hamburger" onclick="toggleMobile()">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-btn active" id="mnav-home" onclick="showPage('home');closeMobile()">Inicio</button>
+    <button class="mobile-btn" id="mnav-menu" onclick="showPage('menu');closeMobile()">Menú</button>
+    <button class="mobile-btn" id="mnav-about" onclick="showPage('about');closeMobile()">Nosotros</button>
+    <button class="mobile-btn" id="mnav-reviews" onclick="showPage('reviews');closeMobile()">Reseñas</button>
+    <button class="mobile-btn" id="mnav-contact" onclick="showPage('contact');closeMobile()">Contacto</button>
+    <a href="tel:8173746030" class="mobile-cta">📞 Llamar Ahora</a>
+  </div>
 </nav>
 
-<!-- ═══════════════ HOME PAGE ═══════════════ -->
+<!-- ===================== HOME ===================== -->
 <div class="page active" id="page-home">
 
   <!-- HERO -->
-  <div id="hero-sec">
+  <section class="hero">
     <div class="hero-bg"></div>
-    <div class="hero-pattern"></div>
-    <div class="hero-img-col">
-      <img src="https://www.alamocitybarbercollege.com/wp-content/uploads/layerslider/Home-Page-Slider/ACBC-Slide-21.jpg" alt="Barber College"/>
+    <div class="hero-floaters">
+      <div class="floater" style="top:8%;left:4%;animation-delay:0s">🌮</div>
+      <div class="floater" style="top:20%;left:18%;font-size:38px;animation-delay:.8s">🌶️</div>
+      <div class="floater" style="top:60%;left:6%;font-size:44px;animation-delay:1.4s">🧀</div>
+      <div class="floater" style="top:75%;left:22%;font-size:36px;animation-delay:.3s">🌯</div>
+      <div class="floater" style="top:12%;right:8%;font-size:46px;animation-delay:1s">🫔</div>
+      <div class="floater" style="top:50%;right:5%;font-size:40px;animation-delay:.5s">🍲</div>
+      <div class="floater" style="top:80%;right:18%;font-size:42px;animation-delay:1.8s">🫓</div>
     </div>
     <div class="hero-content">
-      <div class="hero-badge">Est. 2009 · San Antonio, TX</div>
-      <h1 class="hero-title">Alamo<br>City<br><span>Barber</span><br>College</h1>
-      <p class="hero-sub">Professional cuts at student prices. World-class barbering education with financial aid options. Serving San Antonio since 2009.</p>
-      <div class="btns">
-        <button class="btn-g" onclick="goTo('contact')">Book Appointment</button>
-        <button class="btn-o" onclick="goTo('programs')">Enroll Today</button>
+      <div class="rating-pill fade-up">
+        <span style="font-size:18px;color:#D4A017">★</span>
+        <span>4.7</span>
+        <small>· 13 reseñas verificadas en Google</small>
       </div>
-      <div class="hero-stats">
-        <div class="stat"><div class="n">165+</div><div class="l">Reviews</div></div>
-        <div class="stat"><div class="n">3.9★</div><div class="l">Google Rating</div></div>
-        <div class="stat"><div class="n">2009</div><div class="l">Established</div></div>
-        <div class="stat"><div class="n">GI Bill</div><div class="l">Accepted</div></div>
+      <div class="script hero-sub fade-up-2">Auténtica cocina mexicana</div>
+      <h1 class="hero-title fade-up-2">Leslie<br><em>Cocina</em></h1>
+      <p class="hero-desc fade-up-3">El mejor food truck en Weatherford, TX. Tacos desde <strong style="color:var(--gold)">$2</strong> · Tortillas de maíz caseras · Sabor que enamora 🇲🇽</p>
+      <div class="hero-btns fade-up-3">
+        <button class="btn-primary" onclick="showPage('menu')">Ver el Menú Completo</button>
+        <a class="btn-outline" href="https://maps.google.com/?q=216+Austin+Ave,+Weatherford,+TX+76086" target="_blank">📍 Cómo Llegar</a>
       </div>
-    </div>
-  </div>
-
-  <!-- PHOTO GALLERY STRIP -->
-  <div class="gallery-strip">
-    <img src="https://www.alamocitybarbercollege.com/wp-content/uploads/layerslider/Home-Page-Slider/ACBC-Slide-61.jpg" alt="ACBC"/>
-    <img src="https://www.alamocitybarbercollege.com/wp-content/uploads/2018/05/ACBC-Training-and-Courses.jpg" alt="Training"/>
-    <img src="https://www.alamocitybarbercollege.com/wp-content/uploads/2018/05/ACBC-Services.jpg" alt="Services"/>
-    <img src="https://www.alamocitybarbercollege.com/wp-content/uploads/2018/05/ACBC-GI-Bill.jpg" alt="GI Bill"/>
-    <img src="https://www.alamocitybarbercollege.com/wp-content/uploads/2018/05/ACBC-Enrollment.jpg" alt="Enrollment"/>
-  </div>
-
-  <!-- SERVICES PREVIEW -->
-  <section style="background:var(--dark)">
-    <div class="reveal"><p class="tag">What We Offer</p><h2 class="big-title">Client <span>Services</span></h2><div class="divider"></div><p class="sub">Professional barbering performed by trained students under licensed instructor supervision. Quality results at affordable prices.</p></div>
-    <div class="services-grid reveal" style="transition-delay:.1s">
-      <div class="svc-card" onclick="openModal('✂️ Haircut','Classic to modern cuts, fades, tapers and everything in between. Each cut is supervised by a licensed instructor to ensure professional results.')">
-        <div class="svc-icon">✂️</div><div class="svc-name">Haircut</div><div class="svc-desc">Fades, tapers, classic cuts & modern styles</div><div class="svc-price">Affordable Rates</div>
-      </div>
-      <div class="svc-card" onclick="openModal('🪒 Shave','Traditional straight-razor hot towel shave. Hot towel prep, precision shave, and aftercare treatment for a smooth, clean finish.')">
-        <div class="svc-icon">🪒</div><div class="svc-name">Shave</div><div class="svc-desc">Hot towel straight-razor shave experience</div><div class="svc-price">Affordable Rates</div>
-      </div>
-      <div class="svc-card" onclick="openModal('🧔 Beard Trim','Expert beard shaping, trimming and detailing to keep your beard clean and sharp at all times.')">
-        <div class="svc-icon">🧔</div><div class="svc-name">Beard Trim</div><div class="svc-desc">Shape, detail & maintain your beard</div><div class="svc-price">Affordable Rates</div>
-      </div>
-      <div class="svc-card" onclick="openModal('🧴 Facial','A refreshing skin cleansing and rejuvenating facial treatment. Great for skin health and relaxation.')">
-        <div class="svc-icon">🧴</div><div class="svc-name">Facial</div><div class="svc-desc">Cleansing & rejuvenating skin treatment</div><div class="svc-price">Affordable Rates</div>
-      </div>
-      <div class="svc-card" onclick="openModal('💅 Manicure','Professional nail care and hand grooming service performed by skilled students.')">
-        <div class="svc-icon">💅</div><div class="svc-name">Manicure</div><div class="svc-desc">Nail care & hand grooming</div><div class="svc-price">Affordable Rates</div>
-      </div>
-      <div class="svc-card" onclick="openModal('🎨 Color Services','Hair coloring and tinting services available through our advanced barbering program students.')">
-        <div class="svc-icon">🎨</div><div class="svc-name">Color</div><div class="svc-desc">Highlights, tints & coloring services</div><div class="svc-price">Affordable Rates</div>
+      <div class="hero-tags fade-up-3">
+        <span class="hero-tag">🕐 Cierra 5 PM</span>
+        <span class="hero-tag">📍 216 Austin Ave, Weatherford TX</span>
+        <span class="hero-tag">💰 Desde $1</span>
+        <span class="hero-tag">🇲🇽 Empresario Latino</span>
       </div>
     </div>
-    <div style="text-align:center;margin-top:36px"><button class="btn-o" onclick="goTo('services')">View All Services →</button></div>
+  </section>
+
+  <!-- MENU HIGHLIGHTS -->
+  <section class="section" style="background:var(--cream)">
+    <div class="container">
+      <div class="text-center">
+        <div class="script section-label">Lo más pedido</div>
+        <h2 class="section-title">Nuestro Menú</h2>
+        <div class="divider center"></div>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card"><div class="menu-card-top">🌮</div><div class="menu-card-body"><div class="menu-card-row"><span class="menu-card-name">Tacos</span><span class="price-badge">$2</span></div><p class="menu-card-desc">Pastor · Asada · Chicharrón · Chorizo · Barbacoa · Lengua<br>Con tortillas de maíz caseras</p></div></div>
+        <div class="menu-card"><div class="menu-card-top">🌯</div><div class="menu-card-body"><div class="menu-card-row"><span class="menu-card-name">Burritos</span><span class="price-badge">$6</span></div><p class="menu-card-desc">Con hash browns, elección de carne, chorizo y papa casera. El burrito de carne asada es un must.</p></div></div>
+        <div class="menu-card"><div class="menu-card-top">🫓</div><div class="menu-card-body"><div class="menu-card-row"><span class="menu-card-name">Gorditas</span><span class="price-badge">$3.50</span></div><p class="menu-card-desc">Chicharrón · Huevo chile rojo · Rajas · Pastor · Asada. Toman 10-12 min — valen la espera.</p></div></div>
+        <div class="menu-card"><div class="menu-card-top">🫔</div><div class="menu-card-body"><div class="menu-card-row"><span class="menu-card-name">Huaraches</span><span class="price-badge">$7</span></div><p class="menu-card-desc">Tortilla casera, elección de carne, mozzarela, cilantro y cebolla.</p></div></div>
+        <div class="menu-card"><div class="menu-card-top">🧀</div><div class="menu-card-body"><div class="menu-card-row"><span class="menu-card-name">Quesadillas</span><span class="price-badge">$7</span></div><p class="menu-card-desc">Pollo · Res · Desebrada. Queso derretido en cada mordida.</p></div></div>
+        <div class="menu-card"><div class="menu-card-top">🍲</div><div class="menu-card-body"><div class="menu-card-row"><span class="menu-card-name">Menudo</span><span class="price-badge">$14</span></div><p class="menu-card-desc">⚠️ Solo domingos · 32 oz con cilantro, cebolla y tortillas caseras. Los clientes lo adoran.</p></div></div>
+      </div>
+      <div class="text-center" style="margin-top:36px">
+        <button class="btn-outline" style="border-color:var(--red);color:var(--red)" onclick="showPage('menu')">Ver el menú completo →</button>
+      </div>
+    </div>
   </section>
 
   <!-- WHY US -->
-  <section style="background:var(--black)">
-    <div class="reveal"><p class="tag">Why Choose ACBC</p><h2 class="big-title">The <span>Difference</span></h2><div class="divider"></div></div>
-    <div class="why-grid">
-      <div class="why-card reveal"><div class="why-num">01</div><div class="why-ttl">Fully Accredited</div><div class="why-txt">ACBC is an accredited institution recognized by the state of Texas, ensuring you receive an education that meets the highest standards.</div></div>
-      <div class="why-card reveal" style="transition-delay:.1s"><div class="why-num">02</div><div class="why-ttl">Financial Aid Available</div><div class="why-txt">We accept GI Bill, Title IV Federal Aid, MyCCA for military spouses, and DARS — making quality barbering education accessible to all.</div></div>
-      <div class="why-card reveal" style="transition-delay:.2s"><div class="why-num">03</div><div class="why-ttl">Affordable Client Services</div><div class="why-txt">Get professional-quality cuts at student prices, with every service supervised by experienced licensed instructors step by step.</div></div>
-      <div class="why-card reveal" style="transition-delay:.3s"><div class="why-num">04</div><div class="why-ttl">Real Hands-On Training</div><div class="why-txt">Students work with real clients from day one inside a professional barbershop environment that prepares them for the real world.</div></div>
-    </div>
-  </section>
-
-  <!-- REVIEWS -->
-  <section style="background:var(--dark)">
-    <div class="reveal">
-      <p class="tag">Client Reviews</p><h2 class="big-title">What People <span>Say</span></h2><div class="divider"></div>
-      <div style="display:flex;align-items:center;gap:20px;margin:28px 0">
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:4.5rem;color:var(--gold);line-height:1">3.9</div>
-        <div><div style="color:var(--gold);font-size:1.2rem">★★★★☆</div><p style="color:var(--gray);font-size:.8rem;margin-top:4px">Based on 165 Google Reviews · San Antonio, TX</p></div>
+  <section class="section why-section">
+    <div class="container">
+      <div class="text-center">
+        <div class="script" style="color:var(--gold);font-size:20px;margin-bottom:6px">¿Por qué elegirnos?</div>
+        <h2 class="section-title" style="color:#fff">Sabor que enamora</h2>
+        <div class="divider center" style="background:#C0392B"></div>
       </div>
-    </div>
-    <div class="reviews-grid">
-      <div class="rev-card reveal"><div class="stars">★★★★★</div><p class="rev-txt">"Azenette was nice and professional! I love this school because it's cheap! My barber in training Ivan always cares about what I want. Highly recommend!"</p><div class="rev-name">Verified Client</div><div class="rev-sub">Google Review · 4 months ago</div></div>
-      <div class="rev-card reveal" style="transition-delay:.1s"><div class="stars">★★★★★</div><p class="rev-txt">"Great experience overall. The instructors are attentive and the students really put in effort. Can't beat the price for the quality you get in San Antonio."</p><div class="rev-name">Local Guide</div><div class="rev-sub">Google Review</div></div>
-      <div class="rev-card reveal" style="transition-delay:.2s"><div class="stars">★★★★☆</div><p class="rev-txt">"I want to commend Alamo City Barber College for how professionally they handled a very unexpected situation — showing real character from the whole team."</p><div class="rev-name">Kenneth M.</div><div class="rev-sub">Google Review · 4 months ago</div></div>
-    </div>
-  </section>
-
-  <!-- ABOUT US PREVIEW -->
-  <section style="background:var(--black);padding:80px 5%">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center">
-      <div class="reveal">
-        <img src="https://www.alamocitybarbercollege.com/wp-content/uploads/2013/03/ACBC-Building-1024x765.jpg" alt="ACBC Building" style="width:100%;height:340px;object-fit:cover;border:1px solid var(--border);filter:brightness(.85)"/>
-      </div>
-      <div class="reveal" style="transition-delay:.12s">
-        <p class="tag">Our Story</p>
-        <h2 class="big-title">About <span>ACBC</span></h2>
-        <div class="divider"></div>
-        <p class="sub" style="margin-bottom:16px">Founded in 2009 by Mr. Hondree Nance, Alamo City Barber College was born from a vision to bring a quality barber college to the San Antonio community.</p>
-        <p class="sub" style="margin-bottom:28px">Today, ACBC is a fully accredited institution — serving both aspiring barbers and the local community with professional-quality services at affordable student prices.</p>
-        <button class="btn-g" onclick="goTo('about')">Read Our Full Story →</button>
+      <div class="why-grid">
+        <div class="why-card"><div class="why-icon">🌽</div><div class="why-title">Tortillas Caseras</div><div class="why-desc">Nuestras tortillas de maíz se hacen a mano cada día. Los clientes dicen que son "las mejores que han probado".</div></div>
+        <div class="why-card"><div class="why-icon">⭐</div><div class="why-title">4.7 en Google</div><div class="why-desc">13 reseñas verificadas. La comunidad de Weatherford nos ama y regresa siempre.</div></div>
+        <div class="why-card"><div class="why-icon">💰</div><div class="why-title">Precios Justos</div><div class="why-desc">Tacos desde $2. Comida auténtica que no rompe el presupuesto de nadie.</div></div>
+        <div class="why-card"><div class="why-icon">🇲🇽</div><div class="why-title">100% Auténtico</div><div class="why-desc">Recetas originales mexicanas. Se identifica como empresario latino con orgullo.</div></div>
       </div>
     </div>
   </section>
 
-  <!-- PROGRAMS PREVIEW -->
-  <section style="background:var(--dark);padding:80px 5%">
-    <div class="reveal" style="text-align:center;max-width:640px;margin:0 auto 48px">
-      <p class="tag">Launch Your Career</p>
-      <h2 class="big-title">Barbering <span>Programs</span></h2>
-      <div class="divider" style="margin:16px auto"></div>
-      <p class="sub">State-approved programs with financial aid options. From zero experience to licensed barber — we'll get you there.</p>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px" class="reveal">
-      <div style="background:var(--card);border:1px solid var(--border);padding:32px;border-bottom:3px solid var(--gold)">
-        <div style="color:var(--gold);font-size:.72rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px">1,500 Hours</div>
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:1px;margin-bottom:12px">Class A Barber Program</div>
-        <p class="sub" style="font-size:.82rem;margin-bottom:20px">Full licensure program covering cuts, shaves, business skills, sanitation and Texas State Board prep. GI Bill & Federal Aid accepted.</p>
-        <button class="btn-o" onclick="goTo('programs')" style="width:100%">Learn More</button>
-      </div>
-      <div style="background:var(--card);border:1px solid var(--border);padding:32px;border-bottom:3px solid var(--gold)">
-        <div style="color:var(--gold);font-size:.72rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px">Accelerated Path</div>
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.7rem;letter-spacing:1px;margin-bottom:12px">Cosmetology → Class A Barber</div>
-        <p class="sub" style="font-size:.82rem;margin-bottom:20px">Already a licensed cosmetologist? Take the shorter path to barber licensure and expand your service offerings and income.</p>
-        <button class="btn-o" onclick="goTo('programs')" style="width:100%">Learn More</button>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:32px" class="reveal">
-      <button class="btn-g" onclick="goTo('programs')">View All Programs & Financial Aid →</button>
-    </div>
-  </section>
-
-  <!-- CONTACT PREVIEW -->
-  <section style="background:linear-gradient(135deg,#1a1208,#0a0a0a);border-top:1px solid var(--border);padding:80px 5%">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center">
-      <div class="reveal">
-        <p class="tag">Come See Us</p>
-        <h2 class="big-title">Book Your <span>Visit</span></h2>
-        <div class="divider"></div>
-        <p class="sub" style="margin-bottom:28px">Walk-ins always welcome. Or book ahead to guarantee your spot with one of our skilled student barbers.</p>
-        <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:32px">
-          <div style="display:flex;gap:14px;align-items:flex-start">
-            <span style="color:var(--gold);font-size:1.1rem;margin-top:2px">📍</span>
-            <div><div style="font-weight:600;font-size:.88rem;margin-bottom:3px">Address</div><div class="sub" style="font-size:.82rem">8910 Bandera Rd, Suite 209<br>San Antonio, TX 78250</div></div>
+  <!-- REVIEWS PREVIEW -->
+  <section class="section reviews-section">
+    <div class="container">
+      <div class="text-center">
+        <div class="script section-label">Lo que dicen de nosotros</div>
+        <h2 class="section-title">Reseñas Reales</h2>
+        <div class="reviews-summary" style="margin-top:16px">
+          <div>
+            <div class="big-rating">4.7</div>
           </div>
-          <div style="display:flex;gap:14px;align-items:flex-start">
-            <span style="color:var(--gold);font-size:1.1rem;margin-top:2px">🕐</span>
-            <div><div style="font-weight:600;font-size:.88rem;margin-bottom:3px">Hours</div><div class="sub" style="font-size:.82rem">Tue – Sat: 8:00am – 8:00pm<br>Sun & Mon: Closed</div></div>
-          </div>
-          <div style="display:flex;gap:14px;align-items:flex-start">
-            <span style="color:var(--gold);font-size:1.1rem;margin-top:2px">📞</span>
-            <div><div style="font-weight:600;font-size:.88rem;margin-bottom:3px">Phone</div><div class="sub" style="font-size:.82rem">(210) 523-7777</div></div>
+          <div>
+            <div class="stars">
+              <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span>
+            </div>
+            <div style="color:var(--muted);font-size:13px;margin-top:4px">13 reseñas · Google Maps</div>
           </div>
         </div>
-        <div class="btns">
-          <button class="btn-g" onclick="goTo('contact')">Book an Appointment →</button>
-          <button class="btn-o" onclick="goTo('contact')">Contact Us</button>
-        </div>
+        <div class="divider center"></div>
       </div>
-      <div class="reveal" style="transition-delay:.12s">
-        <img src="https://www.alamocitybarbercollege.com/wp-content/uploads/layerslider/Home-Page-Slider/ACBC-Slide-61.jpg" alt="Inside ACBC" style="width:100%;height:380px;object-fit:cover;border:1px solid var(--border);filter:brightness(.8)"/>
+      <div class="reviews-grid">
+        <div class="review-card"><div class="review-header"><div><div class="review-name">Christina Venegas</div><div class="review-badge">Local Guide · 11 reseñas</div></div><span class="review-time">Hace 5 meses</span></div><div class="stars"><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span></div><p class="review-text">"If you are looking for THE BEST TACO TRUCK in town Leslie's Cocina is it!! Her tacos have the best taste that hit the spot! From her barbacoa to her gorditas de chile rojo OMG!! They are to die for."</p><div class="review-tags"><span class="review-tag">🌮 Barbacoa</span><span class="review-tag">🫓 Gorditas</span></div></div>
+        <div class="review-card"><div class="review-header"><div><div class="review-name">Taylor Stutz</div><div class="review-badge">Local Guide · 23 reseñas</div></div><span class="review-time">Hace 3 meses</span></div><div class="stars"><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span></div><p class="review-text">"Hands down some of THE BEST corn tortillas I've had! I stopped by for barbacoa tacos and a burrito — quick and friendly! Yall come try it!"</p><div class="review-tags"><span class="review-tag">🌮 Tortillas</span><span class="review-tag">🌮 Barbacoa</span></div></div>
+        <div class="review-card"><div class="review-header"><div><div class="review-name">Patrick Emerson</div><div class="review-badge">Local Guide · 43 reseñas</div></div><span class="review-time">Hace 5 meses</span></div><div class="stars"><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span></div><p class="review-text">"I'm from AZ so I know good Mexican food — and I love this place. Pastor tacos are great and the breakfast burritos are solid too. Quickly turning into a regular spot."</p><div class="review-tags"><span class="review-tag">🌮 Pastor</span><span class="review-tag">🌯 Burrito</span></div></div>
+      </div>
+      <div class="text-center" style="margin-top:32px">
+        <button onclick="showPage('reviews')" style="background:var(--red);color:#fff;padding:13px 28px;border-radius:6px;font-weight:700;border:none;cursor:pointer;font-size:15px">Ver todas las reseñas →</button>
       </div>
     </div>
   </section>
 
-</div>
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <div class="container">
+      <h2>¿Listo para probar el mejor taco de Weatherford?</h2>
+      <p>Visítanos en 216 Austin Ave o llámanos para más información</p>
+      <div class="cta-btns">
+        <a href="tel:8173746030" class="btn-white">📞 (817) 374-6030</a>
+        <a href="https://maps.google.com/?q=216+Austin+Ave,+Weatherford,+TX+76086" target="_blank" class="btn-ghost">📍 Ver en Mapa</a>
+      </div>
+    </div>
+  </section>
 
-<!-- ═══════════════ ABOUT PAGE ═══════════════ -->
+</div><!-- end home -->
+
+<!-- ===================== MENU ===================== -->
+<div class="page" id="page-menu">
+  <div class="full-menu-header">
+    <div class="script" style="color:var(--gold);font-size:22px;margin-bottom:6px">Todo lo que ofrecemos</div>
+    <h1 style="font-size:clamp(40px,7vw,64px);font-weight:900;color:#fff">Nuestro Menú</h1>
+    <p style="color:#C9B89A;margin-top:12px;font-size:16px">Tacos desde $2 · Tortillas de maíz caseras · Sabores 100% auténticos 🇲🇽</p>
+  </div>
+  <div class="full-menu-grid">
+
+    <div class="menu-section-card"><div class="menu-section-head" style="background:#C0392B"><span class="sec-emoji">🌮</span><h3>Tacos</h3></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Taco de Pastor</div><div class="menu-item-desc">Tortilla de maíz casera, cilantro y cebolla</div></div><span class="menu-price">$2</span></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Taco de Asada</div><div class="menu-item-desc">Carne asada en tortilla de maíz</div></div><span class="menu-price">$2</span></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Taco de Chicharrón</div><div class="menu-item-desc">Chicharrón auténtico</div></div><span class="menu-price">$2</span></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Taco de Chorizo</div><div class="menu-item-desc">Chorizo mexicano</div></div><span class="menu-price">$2</span></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Taco de Barbacoa</div><div class="menu-item-desc">Favorito de los clientes regulares</div></div><span class="menu-price">$2</span></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Taco de Lengua</div><div class="menu-item-desc">Lengua suave y sabrosa</div></div><span class="menu-price">$2</span></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Taco de Cachete</div><div class="menu-item-desc">Cachete de res tierno</div></div><span class="menu-price">$2</span></div>
+    </div>
+
+    <div class="menu-section-card"><div class="menu-section-head" style="background:#8B4513"><span class="sec-emoji">🥖</span><h3>Tortas</h3></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Torta (elección de carne)</div><div class="menu-item-desc">Lechuga · Tomate · Frijoles refritos · Aguacate · Cilantro · Cebolla</div></div><span class="menu-price">$8</span></div>
+    </div>
+
+    <div class="menu-section-card"><div class="menu-section-head" style="background:#2E7D32"><span class="sec-emoji">🌯</span><h3>Burritos</h3></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Burrito de Desayuno</div><div class="menu-item-desc">Hash browns, elección de carne, chorizo y papa casera</div></div><span class="menu-price">$6</span></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Burrito de Carne Asada</div><div class="menu-item-desc">Carne asada, arroz y frijoles. ¡Un must según los clientes!</div></div><span class="menu-price">$6</span></div>
+    </div>
+
+    <div class="menu-section-card"><div class="menu-section-head" style="background:#B8860B"><span class="sec-emoji">🫓</span><h3>Gorditas</h3></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Gordita de Chicharrón</div><div class="menu-item-desc">Masa casera · Toma 10-12 min</div></div><span class="menu-price">$3.50</span></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Gordita de Huevo Chile Rojo</div><div class="menu-item-desc">Huevo con salsa roja picante</div></div><span class="menu-price">$3.50</span></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Gordita de Rajas</div><div class="menu-item-desc">Rajas de chile poblano</div></div><span class="menu-price">$3.50</span></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Gordita de Pastor</div></div><span class="menu-price">$3.50</span></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Gordita de Asada</div></div><span class="menu-price">$3.50</span></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Gordita de Chorizo</div></div><span class="menu-price">$3.50</span></div>
+    </div>
+
+    <div class="menu-section-card"><div class="menu-section-head" style="background:#5D4037"><span class="sec-emoji">🫔</span><h3>Huaraches</h3></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Huarache</div><div class="menu-item-desc">Tortilla casera · Elección de carne · Mozzarela · Cilantro y cebolla</div></div><span class="menu-price">$7</span></div>
+    </div>
+
+    <div class="menu-section-card"><div class="menu-section-head" style="background:#E65100"><span class="sec-emoji">🧀</span><h3>Quesadillas</h3></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Quesadilla de Pollo</div><div class="menu-item-desc">Pollo con queso derretido</div></div><span class="menu-price">$7</span></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Quesadilla de Res</div><div class="menu-item-desc">Res con queso derretido</div></div><span class="menu-price">$7</span></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Quesadilla de Desebrada</div><div class="menu-item-desc">Carne desebrada con queso</div></div><span class="menu-price">$7</span></div>
+    </div>
+
+    <div class="menu-section-card"><div class="menu-section-head" style="background:#6A1A1A"><span class="sec-emoji">🫘</span><h3>Tamales</h3></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Tamales de Puerco</div><div class="menu-item-desc">Salsa roja · Receta tradicional</div></div><span class="menu-price">$16/dz</span></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Tamales de Rajas</div><div class="menu-item-desc">Chile verde y queso mozzarela</div></div><span class="menu-price">$16/dz</span></div>
+    </div>
+
+    <div class="menu-section-card"><div class="menu-section-head" style="background:#C0392B"><span class="sec-emoji">🌶️</span><h3>Enchiladas Potosinas</h3></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">5 Enchiladas Potosinas</div><div class="menu-item-desc">Con arroz, frijoles, lechuga, tomate y crema agria</div></div><span class="menu-price">$10</span></div>
+    </div>
+
+    <div class="menu-section-card"><div class="menu-section-head" style="background:#1565C0"><span class="sec-emoji">🍲</span><h3>Caldos</h3></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Menudo (32 oz)</div><div class="menu-item-desc">⚠️ SOLO DOMINGOS · Cilantro, cebolla y tortillas caseras de maíz</div></div><span class="menu-price">$14</span></div>
+    </div>
+
+    <div class="menu-section-card"><div class="menu-section-head" style="background:#2E7D32"><span class="sec-emoji">🍽️</span><h3>Plato del Día</h3></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Plate of the Day</div><div class="menu-item-desc">Con arroz, frijoles y tortillas caseras · Pregunta por el plato del día</div></div><span class="menu-price">$10</span></div>
+    </div>
+
+    <div class="menu-section-card"><div class="menu-section-head" style="background:#0277BD"><span class="sec-emoji">🥤</span><h3>Bebidas</h3></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Jarritos</div><div class="menu-item-desc">Limón · Mandarina · Fruit Punch</div></div><span class="menu-price">$4.00</span></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Coca Mexicana</div><div class="menu-item-desc">Vidrio · Sabor original</div></div><span class="menu-price">$4.00</span></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Agua Fresca (32 oz)</div></div><span class="menu-price">$4.50</span></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Horchata (32 oz)</div><div class="menu-item-desc">Casera</div></div><span class="menu-price">$4.50</span></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Chamoyada (32 oz)</div><div class="menu-item-desc">Con chamoy y tamarindo</div></div><span class="menu-price">$4.50</span></div>
+      <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">Chips Extra</div></div><span class="menu-price">$1.50</span></div>
+    </div>
+
+  </div>
+  <div class="menu-note" style="background:#FFF3E0;border:1px solid #FFB74D;border-radius:10px;padding:20px 24px;margin:0 20px 44px;max-width:1160px;margin-left:auto;margin-right:auto;text-align:center">
+    <p style="color:#E65100;font-weight:700;margin-bottom:4px">⚠️ Precios y disponibilidad pueden variar</p>
+    <p style="color:#BF360C;font-size:14px">El menudo solo está disponible los domingos. Llama para confirmar disponibilidad de platos especiales.</p>
+    <a href="tel:8173746030" style="color:var(--red);font-weight:700;font-size:17px;display:block;margin-top:10px">📞 (817) 374-6030</a>
+  </div>
+</div><!-- end menu -->
+
+<!-- ===================== ABOUT ===================== -->
 <div class="page" id="page-about">
-  <div class="about-hero">
-    <p class="tag">Our Story</p>
-    <h1 class="big-title">About <span>Alamo City</span><br>Barber College</h1>
-    <div class="divider"></div>
-    <p class="sub" style="max-width:600px;margin-top:16px">Founded in 2009 with a mission to provide quality barbering education and professional services to the San Antonio community.</p>
+  <div class="about-header">
+    <div class="script" style="color:var(--gold);font-size:22px;margin-bottom:6px">Nuestra historia</div>
+    <h1 style="font-size:clamp(40px,7vw,64px);font-weight:900;color:#fff">Sobre Nosotros</h1>
+    <p style="color:#C9B89A;margin-top:12px;font-size:16px;max-width:560px;margin-left:auto;margin-right:auto;line-height:1.75">Leslie Cocina es más que un food truck. Es sabor, familia y tradición en Weatherford, TX.</p>
   </div>
-  <div class="about-split">
-    <div class="reveal">
-      <p class="tag">Our History</p>
-      <h2 class="big-title" style="font-size:2.5rem">Est. <span>2009</span></h2>
-      <div class="divider"></div>
-      <p class="sub" style="margin-bottom:20px">Alamo City Barber College was established in the Fall of 2009. The idea was born from a conversation between Mr. Hondree Nance and a local investor in 2007 — identifying a clear need for a quality barber college in the San Antonio metropolitan area.</p>
-      <p class="sub" style="margin-bottom:20px">After demonstrating unwavering commitment to the vision, ACBC grew into a fully accredited institution serving both aspiring barbers and the local community with affordable, professional-quality services.</p>
-      <p class="sub">Today, ACBC stands as one of San Antonio's trusted barber colleges, accepting GI Bill benefits, Title IV federal financial aid, and welcoming students from all walks of life.</p>
+  <div class="about-body">
+    <div class="about-grid">
+      <div>
+        <div class="script" style="color:var(--red);font-size:20px;margin-bottom:6px">¿Quiénes somos?</div>
+        <h2 style="font-size:36px;font-weight:800;margin-bottom:18px">Hecho con amor 🇲🇽</h2>
+        <p style="color:#555;line-height:1.85;margin-bottom:16px">Leslie Cocina nació del corazón de una cocinera apasionada que quería traer los auténticos sabores de México a la comunidad de Weatherford, Texas.</p>
+        <p style="color:#555;line-height:1.85;margin-bottom:16px">Desde nuestras tortillas de maíz hechas a mano hasta nuestro menudo dominical, cada platillo refleja tradiciones y recetas que han pasado de generación en generación.</p>
+        <p style="color:#555;line-height:1.85">Nos enorgullece ser un <strong>negocio de empresario latino</strong> que sirve a su comunidad con los mejores ingredientes y el mejor sabor posible.</p>
+      </div>
+      <div class="about-chef-box">
+        <div class="chef-icon">👩‍🍳</div>
+        <div class="chef-name script">Leslie</div>
+        <div class="chef-title">Chef &amp; Fundadora</div>
+        <div class="chef-div"></div>
+        <p class="chef-quote">"Cocino con el corazón porque quiero que cada cliente sienta que está en casa. Cada taco lleva el sabor de mi familia."</p>
+      </div>
     </div>
-    <div class="reveal" style="transition-delay:.15s">
-      <img src="https://www.alamocitybarbercollege.com/wp-content/uploads/2013/03/ACBC-Building-1024x765.jpg" alt="ACBC Building"/>
-    </div>
-  </div>
-  <section style="background:var(--dark);padding:80px 5%">
-    <div class="reveal"><p class="tag">Inside ACBC</p><h2 class="big-title">Our <span>Facility</span></h2><div class="divider"></div></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:36px" class="reveal">
-      <img src="https://www.alamocitybarbercollege.com/wp-content/uploads/layerslider/Home-Page-Slider/ACBC-Slide-61.jpg" alt="Facility" style="width:100%;height:260px;object-fit:cover;filter:brightness(.8)"/>
-      <img src="https://www.alamocitybarbercollege.com/wp-content/uploads/layerslider/Home-Page-Slider/ACBC-Slide-31.jpg" alt="Facility 2" style="width:100%;height:260px;object-fit:cover;filter:brightness(.8)"/>
-    </div>
-  </section>
-  <section style="background:var(--black);padding:80px 5%">
-    <div class="reveal"><p class="tag">Our Values</p><h2 class="big-title">What We <span>Stand For</span></h2><div class="divider"></div></div>
-    <div class="why-grid" style="margin-top:36px">
-      <div class="why-card reveal"><div class="why-num">✦</div><div class="why-ttl">Excellence</div><div class="why-txt">Every cut, every shave, every treatment is performed under instructor supervision to ensure the highest quality for every client.</div></div>
-      <div class="why-card reveal" style="transition-delay:.1s"><div class="why-num">✦</div><div class="why-ttl">Accessibility</div><div class="why-txt">We believe education should be accessible. That's why we work with GI Bill, federal aid, and multiple funding programs.</div></div>
-      <div class="why-card reveal" style="transition-delay:.2s"><div class="why-num">✦</div><div class="why-ttl">Community</div><div class="why-txt">ACBC is more than a school — it's a community hub where San Antonio residents get affordable professional services and students build real careers.</div></div>
-    </div>
-  </section>
-</div>
 
-<!-- ═══════════════ SERVICES PAGE ═══════════════ -->
-<div class="page" id="page-services">
-  <div class="services-hero" style="background:linear-gradient(135deg,#0d0d0d,#1a1208)">
-    <p class="tag">What We Offer</p>
-    <h1 class="big-title">Our <span>Services</span></h1>
-    <div class="divider"></div>
-    <p class="sub" style="max-width:560px;margin-top:14px">All services are performed by trained students under direct supervision of licensed instructors — professional results at student prices.</p>
-  </div>
-  <section style="background:var(--dark);padding:60px 5%">
-    <div class="svc-full-grid">
-      <div class="svc-full-card reveal">
-        <img src="https://www.alamocitybarbercollege.com/wp-content/uploads/2018/05/ACBC-Training-and-Courses.jpg" alt="Haircut" class="svc-img"/>
-        <div class="svc-info"><div class="svc-info-name">✂️ Haircut</div><p class="svc-info-desc">From classic cuts to modern fades and tapers — every style crafted with precision under expert supervision.</p><button class="btn-g" onclick="goTo('contact')" style="font-size:.78rem;padding:10px 22px">Book Now</button></div>
-      </div>
-      <div class="svc-full-card reveal" style="transition-delay:.1s">
-        <img src="https://www.alamocitybarbercollege.com/wp-content/uploads/2018/05/ACBC-Services.jpg" alt="Shave" class="svc-img"/>
-        <div class="svc-info"><div class="svc-info-name">🪒 Hot Towel Shave</div><p class="svc-info-desc">Traditional straight-razor shave with hot towel prep and aftercare. The full classic barbershop experience.</p><button class="btn-g" onclick="goTo('contact')" style="font-size:.78rem;padding:10px 22px">Book Now</button></div>
-      </div>
-      <div class="svc-full-card reveal" style="transition-delay:.15s">
-        <img src="https://www.alamocitybarbercollege.com/wp-content/uploads/layerslider/Home-Page-Slider/ACBC-Slide-51.jpg" alt="Beard" class="svc-img"/>
-        <div class="svc-info"><div class="svc-info-name">🧔 Beard Trim & Shape</div><p class="svc-info-desc">Expert beard detailing, lining and shaping to keep you looking sharp and clean every day.</p><button class="btn-g" onclick="goTo('contact')" style="font-size:.78rem;padding:10px 22px">Book Now</button></div>
-      </div>
-      <div class="svc-full-card reveal">
-        <img src="https://www.alamocitybarbercollege.com/wp-content/uploads/2018/05/stack_of_moola.jpg" alt="Facial" class="svc-img"/>
-        <div class="svc-info"><div class="svc-info-name">🧴 Facial Treatment</div><p class="svc-info-desc">Skin cleansing and rejuvenating facial treatments designed for men's skin health and relaxation.</p><button class="btn-g" onclick="goTo('contact')" style="font-size:.78rem;padding:10px 22px">Book Now</button></div>
-      </div>
-      <div class="svc-full-card reveal" style="transition-delay:.1s">
-        <img src="https://www.alamocitybarbercollege.com/wp-content/uploads/2018/05/ACBC-Enrollment.jpg" alt="Manicure" class="svc-img"/>
-        <div class="svc-info"><div class="svc-info-name">💅 Manicure</div><p class="svc-info-desc">Professional nail care and hand grooming services available at the college for all clients.</p><button class="btn-g" onclick="goTo('contact')" style="font-size:.78rem;padding:10px 22px">Book Now</button></div>
-      </div>
-      <div class="svc-full-card reveal" style="transition-delay:.15s">
-        <img src="https://www.alamocitybarbercollege.com/wp-content/uploads/layerslider/Home-Page-Slider/ACBC-Slide-12.jpg" alt="Color" class="svc-img"/>
-        <div class="svc-info"><div class="svc-info-name">🎨 Color Services</div><p class="svc-info-desc">Hair coloring, highlights, and tinting services offered through our advanced students under close supervision.</p><button class="btn-g" onclick="goTo('contact')" style="font-size:.78rem;padding:10px 22px">Book Now</button></div>
-      </div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num">4.7⭐</div><div class="stat-label">Calificación Google</div></div>
+      <div class="stat-card"><div class="stat-num">13+</div><div class="stat-label">Reseñas verificadas</div></div>
+      <div class="stat-card"><div class="stat-num">$2</div><div class="stat-label">Tacos desde</div></div>
+      <div class="stat-card"><div class="stat-num">100%</div><div class="stat-label">Auténtico mexicano</div></div>
     </div>
-  </section>
-  <div style="background:linear-gradient(135deg,#1a1208,#090909);padding:60px 5%;text-align:center;border-top:1px solid var(--border)">
-    <p class="tag" style="text-align:center">Walk-ins Welcome</p>
-    <h2 class="big-title" style="text-align:center;font-size:2.5rem">Tue – Sat &nbsp;<span>8am – 8pm</span></h2>
-    <p class="sub" style="text-align:center;margin:16px auto 28px;max-width:440px">No appointment needed — but booking ahead guarantees your spot. Call (210) 523-7777 or book online.</p>
-    <button class="btn-g" onclick="goTo('contact')">Book an Appointment</button>
-  </div>
-</div>
 
-<!-- ═══════════════ PROGRAMS PAGE ═══════════════ -->
-<div class="page" id="page-programs">
-  <div class="prog-hero">
-    <p class="tag">Start Your Career</p>
-    <h1 class="big-title">Barbering <span>Programs</span></h1>
-    <div class="divider"></div>
-    <p class="sub" style="max-width:560px;margin-top:14px">Launch a fulfilling career in barbering. State-approved programs with financial aid available for those who qualify.</p>
-  </div>
-  <section style="background:var(--dark);padding:60px 5%">
-    <div class="prog-cards">
-      <div class="prog-card reveal">
-        <div class="prog-hdr">
-          <div class="prog-title">Class A Barber Program</div>
-          <div class="prog-hours">1,500 Hours · Full Licensure Program</div>
-        </div>
-        <div class="prog-body">
-          <div class="prog-feat">Haircut, shave, and advanced styling techniques</div>
-          <div class="prog-feat">Sanitation, safety & infection control protocols</div>
-          <div class="prog-feat">Business skills, client communication & ethics</div>
-          <div class="prog-feat">Texas State Board exam preparation</div>
-          <div class="prog-feat">Hands-on training with real clients from day one</div>
-          <div class="prog-feat">Financial Aid, GI Bill & MyCCA accepted</div>
-          <button class="prog-btn" onclick="goTo('contact')">Apply Now →</button>
-        </div>
-      </div>
-      <div class="prog-card reveal" style="transition-delay:.15s">
-        <div class="prog-hdr">
-          <div class="prog-title">Cosmetology → Class A Barber</div>
-          <div class="prog-hours">Accelerated · Transfer Credits Recognized</div>
-        </div>
-        <div class="prog-body">
-          <div class="prog-feat">Designed exclusively for licensed cosmetologists</div>
-          <div class="prog-feat">Shorter path to full barber licensure in Texas</div>
-          <div class="prog-feat">Master razor work, fades & men's grooming</div>
-          <div class="prog-feat">Expand your skill set and increase your income</div>
-          <div class="prog-feat">Personalized instructor mentorship throughout</div>
-          <div class="prog-feat">Financial Aid available for those who qualify</div>
-          <button class="prog-btn" onclick="goTo('contact')">Apply Now →</button>
-        </div>
+    <div class="values-box">
+      <div class="text-center"><h2 style="font-size:30px;font-weight:800">Lo que nos hace especiales</h2></div>
+      <div class="values-grid">
+        <div class="value-item"><div class="value-icon">🌽</div><h3 class="value-title">Tortillas Caseras</h3><p class="value-desc">Nuestras tortillas de maíz se hacen a mano cada día. Sin comparación en Weatherford.</p></div>
+        <div class="value-item"><div class="value-icon">🌶️</div><h3 class="value-title">Salsas Únicas</h3><p class="value-desc">Salsas artesanales con un toque especial que nuestros clientes describen como "irresistibles".</p></div>
+        <div class="value-item"><div class="value-icon">❤️</div><h3 class="value-title">Servicio Amable</h3><p class="value-desc">Harmony y todo el equipo te atienden como en familia: rápido, cálido y con cariño.</p></div>
       </div>
     </div>
-  </section>
-  <section style="background:var(--black);padding:60px 5%">
-    <div class="reveal"><p class="tag">Funding Your Education</p><h2 class="big-title">Financial <span>Aid Options</span></h2><div class="divider"></div><p class="sub" style="max-width:540px">We believe cost should never be a barrier to education. ACBC works with multiple funding programs to help you get started.</p></div>
-    <div class="aid-grid">
-      <div class="aid-card reveal"><div class="aid-icon">🎖️</div><div class="aid-title">GI Bill®</div><p class="aid-desc">VA education benefits available for eligible veterans and service members. Covers tuition and fees.</p></div>
-      <div class="aid-card reveal" style="transition-delay:.1s"><div class="aid-icon">💰</div><div class="aid-title">Title IV Federal Aid</div><p class="aid-desc">Federal financial aid (Pell Grants, loans) available for qualifying students through our accredited status.</p></div>
-      <div class="aid-card reveal" style="transition-delay:.15s"><div class="aid-icon">👩✈️</div><div class="aid-title">MyCCA</div><p class="aid-desc">Military Spouse Career Advancement Accounts — helping military families access quality education.</p></div>
-      <div class="aid-card reveal" style="transition-delay:.2s"><div class="aid-icon">♿</div><div class="aid-title">DARS</div><p class="aid-desc">Department of Assistive & Rehabilitative Services funding available for eligible applicants.</p></div>
-    </div>
-    <div style="text-align:center;margin-top:36px"><button class="btn-g" onclick="goTo('contact')">Ask About Financial Aid →</button></div>
-  </section>
-</div>
 
-<!-- ═══════════════ CONTACT PAGE ═══════════════ -->
+    <div style="margin-top:48px">
+      <h2 style="font-size:30px;font-weight:800;text-align:center;margin-bottom:22px">Cómo visitarnos</h2>
+      <div class="services-grid">
+        <div class="service-card"><div class="service-icon">🚶</div><div class="service-title">En el lugar</div><div class="service-desc">Ven y disfruta tu comida con nosotros</div></div>
+        <div class="service-card"><div class="service-icon">🚗</div><div class="service-title">Drive-thru</div><div class="service-desc">Ordena sin bajarte de tu carro</div></div>
+        <div class="service-card"><div class="service-icon">🏠</div><div class="service-title">Domicilio</div><div class="service-desc">Te llevamos la comida a casa</div></div>
+      </div>
+    </div>
+  </div>
+</div><!-- end about -->
+
+<!-- ===================== REVIEWS ===================== -->
+<div class="page" id="page-reviews">
+  <div class="reviews-page-header">
+    <div class="script" style="color:var(--gold);font-size:22px;margin-bottom:6px">La comunidad habla</div>
+    <h1 style="font-size:clamp(40px,7vw,64px);font-weight:900;color:#fff">Reseñas</h1>
+    <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin-top:20px">
+      <div style="font-size:56px;font-weight:900;color:var(--gold);font-family:'Playfair Display',serif;line-height:1">4.7</div>
+      <div>
+        <div class="stars"><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star" style="color:#D4A017;opacity:.5">★</span></div>
+        <div style="color:#C9B89A;font-size:14px;margin-top:4px">13 reseñas · Google Maps</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reviews-summary-bar">
+    <div class="reviews-summary-inner">
+      <div><div class="rs-num">10</div><div class="rs-label">Reseñas de 5 ⭐</div></div>
+      <div><div class="rs-num">13</div><div class="rs-label">Reseñas totales</div></div>
+      <div><div class="rs-num">4.7</div><div class="rs-label">Promedio Google</div></div>
+    </div>
+  </div>
+
+  <div class="reviews-page-body">
+    <div class="all-reviews-grid">
+
+      <div class="review-card"><div class="review-header"><div><div class="review-name">Christina Venegas</div><div class="review-badge">Local Guide · 11 reseñas · 7 fotos</div></div><span class="review-time">Hace 5 meses</span></div><div class="stars"><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span></div><p class="review-text">"If you are looking for THE BEST TACO TRUCK in town Leslie's Cocina is it!! Her tacos have the best taste that hit the spot! From her barbacoa to her gorditas de chile rojo OMG!! They are to die for. My kids love her gorditas, her menudo is amazing too!"</p><div class="review-tags"><span class="review-tag">🌮 Barbacoa</span><span class="review-tag">🫓 Gorditas</span><span class="review-tag">🍲 Menudo</span></div></div>
+
+      <div class="review-card"><div class="review-header"><div><div class="review-name">Patrick Emerson</div><div class="review-badge">Local Guide · 43 reseñas · 3 fotos</div></div><span class="review-time">Hace 5 meses</span></div><div class="stars"><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span></div><p class="review-text">"I'm from AZ so we can have a friendly discussion on who has the better Mexican food — but I love this place. Pastor tacos are great and the breakfast burritos are solid too. Quickly turning into a regular spot while I'm in town."</p><div class="review-tags"><span class="review-tag">🌮 Pastor</span><span class="review-tag">🌯 Burrito</span></div></div>
+
+      <div class="review-card"><div class="review-header"><div><div class="review-name">Taylor Stutz</div><div class="review-badge">Local Guide · 23 reseñas · 25 fotos</div></div><span class="review-time">Hace 3 meses</span></div><div class="stars"><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span></div><p class="review-text">"I stopped by for some barbacoa tacos and a burrito! Hands down some of THE BEST corn tortillas I've had! Usually I go for flour tortillas but I was not disappointed at all. Quick and friendly — yall come try it!"</p><div class="review-tags"><span class="review-tag">🌮 Tortillas</span><span class="review-tag">🌮 Barbacoa</span><span class="review-tag">🌯 Burrito</span></div></div>
+
+      <div class="review-card"><div class="review-header"><div><div class="review-name">Jason Wimberley</div><div class="review-badge">8 reseñas</div></div><span class="review-time">Hace un año</span></div><div class="stars"><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span></div><p class="review-text">"I decided to go and try her menudo. OMG it's so delicious with a spicy kick! Harmony inside was very helpful and friendly. I will definitely come back with my husband to try it again."</p><div class="review-tags"><span class="review-tag">🍲 Menudo</span></div></div>
+
+      <div class="review-card"><div class="review-header"><div><div class="review-name">Adan Martinez</div><div class="review-badge">1 reseña</div></div><span class="review-time">Hace un año</span></div><div class="stars"><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span></div><p class="review-text">"I've known the lady at the trailer for over a year and she's super friendly and her food is also very good. You have to go there someday."</p><div class="review-tags"><span class="review-tag">🍲 Menudo</span></div></div>
+
+      <div class="review-card"><div class="review-header"><div><div class="review-name">M. F.</div><div class="review-badge">7 reseñas · 3 fotos</div></div><span class="review-time">Hace un año</span></div><div class="stars"><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span></div><p class="review-text">"The carne asada burrito is a must. Her sauces have a kick — absolutely delicious."</p><div class="review-tags"><span class="review-tag">🌯 Burrito Asada</span></div></div>
+
+      <div class="review-card"><div class="review-header"><div><div class="review-name">Diego</div><div class="review-badge">3 reseñas · 2 fotos</div></div><span class="review-time">Hace un año</span></div><div class="stars"><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span></div><p class="review-text">"Great authentic Mexican food truck. Got the tacos — incredible flavor."</p><div class="review-tags"><span class="review-tag">🌮 Tacos</span></div></div>
+
+      <div class="review-card"><div class="review-header"><div><div class="review-name">Gretta Wallis</div><div class="review-badge">1 reseña</div></div><span class="review-time">Hace 6 meses</span></div><div class="stars"><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span></div><p class="review-text">"Excelente en todos los aspectos: comida, servicio y ambiente. Muy recomendable."</p></div>
+
+      <div class="review-card"><div class="review-header"><div><div class="review-name">Darci Gunthner</div><div class="review-badge">Local Guide · 40 reseñas</div></div><span class="review-time">Hace 11 meses</span></div><div class="stars"><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span></div><p class="review-text">"Sin tiempo de espera, precios entre $1–$10. Comida excelente y servicio de 5 estrellas."</p></div>
+
+      <div class="review-card"><div class="review-header"><div><div class="review-name">Tannia Montiel</div><div class="review-badge">2 reseñas · 30 fotos</div></div><span class="review-time">Hace un año</span></div><div class="stars"><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span></div><p class="review-text">"Todo perfecto. El huarache es una de mis recomendaciones top. Estacionamiento gratuito, muy cómodo."</p><div class="review-tags"><span class="review-tag">🫔 Huarache</span></div></div>
+
+      <div class="review-card review-card-neg" style="border-left-color:#999"><div class="review-header"><div><div class="review-name">Ramiro Garza</div><div class="review-badge">1 reseña</div></div><span class="review-time">Hace un día</span></div><div class="stars"><span class="star filled">★</span><span class="star filled">★</span><span class="star empty">★</span><span class="star empty">★</span><span class="star empty">★</span></div><p class="review-text">"Had a high expectation but sorry to say, the barbacoa was NOT good barbacoa."</p><div class="review-tags"><span class="review-tag" style="background:#F5F5F5;color:#666">🌮 Barbacoa</span></div></div>
+
+    </div>
+
+    <div class="leave-review">
+      <h3>¿Ya visitaste Leslie Cocina?</h3>
+      <p>Tu reseña ayuda a otros a descubrir el mejor food truck de Weatherford</p>
+      <a href="https://www.google.com/maps/search/Leslie+Cocina+Weatherford+TX" target="_blank" class="btn-gold">⭐ Dejar una Reseña en Google</a>
+    </div>
+  </div>
+</div><!-- end reviews -->
+
+<!-- ===================== CONTACT ===================== -->
 <div class="page" id="page-contact">
-  <div class="contact-wrap">
-    <div class="contact-info reveal">
-      <p class="tag">Get In Touch</p>
-      <h1 class="big-title">Book Your<br><span>Appointment</span></h1>
-      <div class="divider"></div>
-      <p class="sub" style="margin-bottom:36px">Walk-ins are always welcome. Or fill out the form and we'll confirm by phone within 24 hours.</p>
-      <div class="contact-item">
-        <div class="contact-label">📍 Address</div>
-        <div class="contact-val">8910 Bandera Rd, Suite 209<br>San Antonio, TX 78250</div>
+  <div class="contact-header">
+    <div class="script" style="color:var(--gold);font-size:22px;margin-bottom:6px">Estamos aquí para ti</div>
+    <h1 style="font-size:clamp(40px,7vw,64px);font-weight:900;color:#fff">Contáctanos</h1>
+    <p style="color:#C9B89A;margin-top:12px;font-size:16px">¿Tienes preguntas? ¡Llámanos o visítanos!</p>
+  </div>
+  <div class="contact-body">
+    <div class="contact-grid">
+      <div>
+        <h2 style="font-size:32px;font-weight:800;margin-bottom:8px">Información</h2>
+        <div style="width:50px;height:3px;background:var(--red);margin-bottom:28px"></div>
+
+        <div class="contact-card">
+          <div class="contact-card-icon">📍</div>
+          <div><div class="contact-card-title">Dirección</div><div class="contact-card-text">216 Austin Ave<br>Weatherford, TX 76086<br><a href="https://maps.google.com/?q=216+Austin+Ave,+Weatherford,+TX+76086" target="_blank" style="color:var(--red);font-weight:700;font-size:13px">Ver en Google Maps →</a></div></div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">📞</div>
+          <div><div class="contact-card-title">Teléfono</div><div class="contact-card-text"><a href="tel:8173746030" style="color:var(--red);font-size:20px;font-weight:800">(817) 374-6030</a><br><span style="font-size:13px;color:#888">Llama para pedidos o preguntas</span></div></div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">⏰</div>
+          <div><div class="contact-card-title">Horarios</div><div class="contact-card-text" style="line-height:2">Lun–Sáb: <strong>Abierto · Cierra 5 PM</strong><br>Domingo: <strong style="color:var(--red)">Menudo Especial 🍲</strong></div></div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">🚗</div>
+          <div><div class="contact-card-title">Opciones de servicio</div><div class="contact-card-text" style="line-height:2.2">✅ Consumo en el lugar<br>✅ Drive-thru<br>✅ Entrega a domicilio<br>🅿️ Estacionamiento gratuito</div></div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">📘</div>
+          <div><div class="contact-card-title">Facebook</div><div class="contact-card-text"><a href="https://www.facebook.com/p/Leslie-Cocina-61566752677015/" target="_blank" style="color:#1877F2;font-weight:700">Leslie Cocina en Facebook</a><br><span style="font-size:13px;color:#888">Síguenos para novedades y fotos</span></div></div>
+        </div>
       </div>
-      <div class="contact-item">
-        <div class="contact-label">📞 Phone</div>
-        <div class="contact-val"><a href="tel:2105237777">(210) 523-7777</a><br><span style="color:var(--gray);font-size:.8rem">Fax: (210) 523-7779</span></div>
+
+      <div>
+        <h2 style="font-size:32px;font-weight:800;margin-bottom:8px">Encuéntranos</h2>
+        <div style="width:50px;height:3px;background:var(--red);margin-bottom:28px"></div>
+
+        <div class="contact-map-box">
+          <div class="map-icon">📍</div>
+          <div class="map-name">Leslie Cocina</div>
+          <div class="map-addr">216 Austin Ave<br>Weatherford, TX 76086</div>
+          <a href="https://maps.google.com/?q=Leslie+Cocina+216+Austin+Ave+Weatherford+TX" target="_blank" style="background:var(--red);color:#fff;padding:11px 24px;border-radius:6px;font-weight:700;font-size:14px;text-decoration:none">🗺️ Abrir en Google Maps</a>
+        </div>
+
+        <div class="contact-actions">
+          <a href="tel:8173746030" class="act-btn" style="background:var(--red);color:#fff">📞 Llamar Ahora</a>
+          <a href="https://www.facebook.com/p/Leslie-Cocina-61566752677015/" target="_blank" class="act-btn" style="background:#1877F2;color:#fff">📘 Facebook</a>
+          <a href="https://maps.google.com/?q=Leslie+Cocina+216+Austin+Ave+Weatherford+TX" target="_blank" class="act-btn act-full" style="background:#34A853;color:#fff">📍 Ver en Google Maps</a>
+        </div>
+
+        <div class="contact-tip" style="margin-top:18px">
+          <div class="contact-tip-title">💡 Consejo</div>
+          <div class="contact-tip-text">El menudo solo está disponible los domingos. ¡Llama primero para confirmar la disponibilidad de platos especiales del día!</div>
+        </div>
       </div>
-      <div class="contact-item">
-        <div class="contact-label">🕐 Hours</div>
-        <div class="contact-val">Tuesday – Saturday: 8:00am – 8:00pm<br>Sunday & Monday: Closed</div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-label">🌐 Website</div>
-        <div class="contact-val"><a href="https://www.alamocitybarbercollege.com" target="_blank">alamocitybarbercollege.com</a></div>
-      </div>
-      <div class="contact-item">
-        <div class="contact-label">📱 Facebook</div>
-        <div class="contact-val"><a href="https://www.facebook.com/AlamoCityBarberCollegeLLC" target="_blank">Alamo City Barber College LLC</a></div>
-      </div>
-      <div class="map-embed">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3468.2!2d-98.6447!3d29.5498!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x865c5f1f00000001%3A0x1!2s8910+Bandera+Rd+%23209%2C+San+Antonio%2C+TX+78250!5e0!3m2!1sen!2sus!4v1" width="100%" height="200" style="border:0;filter:invert(90%) hue-rotate(180deg)" loading="lazy"></iframe>
-      </div>
-    </div>
-    <div class="form-box reveal" style="transition-delay:.15s">
-      <div class="form-title">Request Appointment</div>
-      <p class="form-sub">Fill out the form below and we'll call you to confirm your spot.</p>
-      <div class="fg-row">
-        <div class="fg"><label>First Name</label><input type="text" placeholder="John" id="fn"/></div>
-        <div class="fg"><label>Last Name</label><input type="text" placeholder="Doe" id="ln"/></div>
-      </div>
-      <div class="fg"><label>Phone Number</label><input type="tel" placeholder="(210) 000-0000" id="ph"/></div>
-      <div class="fg"><label>Preferred Date</label><input type="date" id="dt"/></div>
-      <div class="fg"><label>Service Requested</label>
-        <select id="sv">
-          <option value="">Select a service...</option>
-          <option>Haircut</option><option>Hot Towel Shave</option><option>Beard Trim & Shape</option>
-          <option>Facial Treatment</option><option>Manicure</option><option>Color Services</option>
-          <option>Haircut + Beard Combo</option><option>Program Information / Enrollment</option>
-        </select>
-      </div>
-      <div class="fg"><label>Notes (optional)</label><textarea placeholder="Any specific style, requests, or questions..." id="nt"></textarea></div>
-      <button class="submit-btn" onclick="submitForm()">Send Request →</button>
-      <div class="success" id="ok">✓ &nbsp; Request received! We'll call you within 24 hours to confirm.</div>
     </div>
   </div>
-</div>
+</div><!-- end contact -->
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-grid">
+  <div class="footer-inner">
     <div>
-      <div class="footer-brand">Alamo City Barber College</div>
-      <p class="footer-desc">San Antonio's trusted barber college — professional services and quality education since 2009.</p>
+      <div class="script footer-brand-name">Leslie Cocina</div>
+      <p class="footer-brand-text">Auténtica comida mexicana hecha con amor en Weatherford, TX. Food truck con sabores que te llevan directo a México.</p>
+      <div class="footer-social">
+        <a class="fb-btn" href="https://www.facebook.com/p/Leslie-Cocina-61566752677015/" target="_blank">f</a>
+      </div>
     </div>
     <div>
-      <div class="footer-h">Pages</div>
-      <ul class="footer-ul">
-        <li><a onclick="goTo('home')">Home</a></li>
-        <li><a onclick="goTo('about')">About Us</a></li>
-        <li><a onclick="goTo('services')">Services</a></li>
-        <li><a onclick="goTo('programs')">Programs</a></li>
-        <li><a onclick="goTo('contact')">Contact & Book</a></li>
-      </ul>
+      <div class="footer-col-title">Navegación</div>
+      <button class="footer-link" onclick="showPage('home')">→ Inicio</button>
+      <button class="footer-link" onclick="showPage('menu')">→ Menú</button>
+      <button class="footer-link" onclick="showPage('about')">→ Nosotros</button>
+      <button class="footer-link" onclick="showPage('reviews')">→ Reseñas</button>
+      <button class="footer-link" onclick="showPage('contact')">→ Contacto</button>
     </div>
     <div>
-      <div class="footer-h">Programs</div>
-      <ul class="footer-ul">
-        <li>Class A Barber Program</li>
-        <li>Cosmetology to Barber</li>
-        <li>GI Bill Accepted</li>
-        <li>Title IV Financial Aid</li>
-        <li>MyCCA · DARS</li>
-      </ul>
-    </div>
-    <div>
-      <div class="footer-h">Contact</div>
-      <ul class="footer-ul">
-        <li>(210) 523-7777</li>
-        <li>8910 Bandera Rd #209</li>
-        <li>San Antonio, TX 78250</li>
-        <li>Tue–Sat: 8am–8pm</li>
-        <li><a href="https://www.facebook.com/AlamoCityBarberCollegeLLC" target="_blank">Facebook Page</a></li>
-      </ul>
+      <div class="footer-col-title">Contacto</div>
+      <div class="footer-contact-item"><span>📍</span><span>216 Austin Ave, Weatherford, TX 76086</span></div>
+      <div class="footer-contact-item"><span>📞</span><a href="tel:8173746030">(817) 374-6030</a></div>
+      <div class="footer-contact-item"><span>⏰</span><span>Lun–Sáb: Abierto · Cierra 5 PM<br>Dom: Menudo Especial</span></div>
+      <div class="footer-contact-item"><span>🌮</span><span>En lugar · Drive-thru · Domicilio</span></div>
     </div>
   </div>
-  <div class="footer-bot">
-    <div class="footer-copy">© 2025 Alamo City Barber College · All Rights Reserved</div>
-    <div class="footer-copy">Licensed · Texas Department of Licensing & Regulation</div>
+  <div class="footer-bottom">
+    © 2024 Leslie Cocina · Weatherford, TX · Se identifica como empresario latino · ⭐ 4.7 en Google
   </div>
 </footer>
 
-<!-- MODAL -->
-<div class="overlay" id="modal" onclick="closeModal(event)">
-  <div class="modal">
-    <button class="modal-x" onclick="closeModalD()">✕</button>
-    <div class="modal-title" id="mTitle"></div>
-    <div class="divider" style="margin:10px 0 14px"></div>
-    <p class="modal-desc" id="mDesc"></p>
-    <div class="btns" style="margin-top:24px">
-      <button class="btn-g" onclick="closeModalD();goTo('contact')" style="flex:1">Book This Service</button>
-      <button class="btn-o" onclick="closeModalD()">Close</button>
-    </div>
-  </div>
-</div>
-
 <script>
-const pages=['home','about','services','programs','contact'];
-function goTo(p){
-  pages.forEach(x=>{
-    document.getElementById('page-'+x).classList.remove('active');
-    const l=document.getElementById('nl-'+x);
-    if(l)l.classList.remove('active-link');
-  });
-  document.getElementById('page-'+p).classList.add('active');
-  const l=document.getElementById('nl-'+p);
-  if(l)l.classList.add('active-link');
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  // desktop nav
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  var nb=document.getElementById('nav-'+id);
+  if(nb) nb.classList.add('active');
+  // mobile nav
+  document.querySelectorAll('.mobile-btn').forEach(b=>b.classList.remove('active'));
+  var mb=document.getElementById('mnav-'+id);
+  if(mb) mb.classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
-  setTimeout(initReveal,100);
 }
-function initReveal(){
-  const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:.08});
-  document.querySelectorAll('.reveal:not(.vis)').forEach(el=>obs.observe(el));
+function toggleMobile(){
+  var m=document.getElementById('mobileMenu');
+  m.classList.toggle('open');
+  document.querySelector('.hamburger').textContent=m.classList.contains('open')?'✕':'☰';
 }
-initReveal();
-function openModal(title,desc){
-  document.getElementById('mTitle').textContent=title;
-  document.getElementById('mDesc').textContent=desc;
-  document.getElementById('modal').classList.add('open');
+function closeMobile(){
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.querySelector('.hamburger').textContent='☰';
 }
-function closeModal(e){if(e.target===document.getElementById('modal'))closeModalD()}
-function closeModalD(){document.getElementById('modal').classList.remove('open')}
-function submitForm(){
-  const fn=document.getElementById('fn').value.trim();
-  const sv=document.getElementById('sv').value;
-  const ph=document.getElementById('ph').value.trim();
-  if(!fn||!sv||!ph){alert('Please fill in your name, phone number and select a service.');return}
-  document.querySelector('.form-box').querySelectorAll('.fg,.fg-row,.submit-btn').forEach(el=>el.style.display='none');
-  document.getElementById('ok').style.display='block';
-}
-try{const d=new Date();d.setDate(d.getDate()+1);document.getElementById('dt').min=d.toISOString().split('T')[0]}catch(e){}
-window.addEventListener('scroll',()=>{
-  document.querySelector('nav').style.background=window.scrollY>40?'rgba(6,6,6,.98)':'rgba(9,9,9,.95)';
-});
 </script>
 </body>
 </html>
